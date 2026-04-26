@@ -1,28 +1,51 @@
 # Ritual Sentinel
 
-Public synthetic canary and oracle report console for Ritual Chain.
+> **Ask the Oracle. Verify the receipt.**
 
-> The Sentinel watches cheaply. The Oracle speaks when summoned.
+Ritual Sentinel is a public on-chain witness for Ritual Chain execution traces.
 
-Ritual Sentinel is a public, no-user-data MVP concept for observing Ritual Chain execution primitives. In idle mode it shows lightweight health/canary state for hardcoded Ritual primitives. On demand, a user can invoke a Sentinel Report: the system gathers public chain evidence, invokes Ritual's LLM precompile, and publishes a human-readable diagnosis with Ritual-native provenance.
+It is not a generic uptime dashboard. The MVP demonstrates one Ritual-native loop:
 
-## MVP thesis
+```text
+Scheduler Wake → HTTP Evidence → Evidence Sealed → Oracle Question → LLM Diagnosis → Receipt Proof
+```
 
-This is not a generic uptime dashboard and not a multi-user monitoring SaaS. The MVP monitors a hardcoded public diagnostic ritual that checks whether Ritual-specific primitives are alive:
+The intended reaction is:
 
-- Scheduler heartbeat
-- HTTP precompile `0x0801`
-- LLM precompile `0x0802`
-- TEE executor availability
-- core system contract presence
-- `spcCalls` receipt decoding path
-- Sentinel funding/lock state
-- report continuity over time
+> This was not a frontend calling an AI API. This was Ritual using Ritual to explain Ritual.
 
-The first public release should avoid user data storage, auth, private targets, alerts, and multi-tenant backend complexity.
+## MVP shape
+
+The Sentinel watches cheaply. The Oracle explains when summoned. The receipt remembers.
+
+The first version focuses on:
+
+- Scheduler heartbeat as the living pulse;
+- minimal HTTP evidence through Ritual HTTP precompile `0x0801`;
+- compact evidence sealing via hash + bounded metadata;
+- evidence-bound Oracle questions through Ritual LLM precompile `0x0802`;
+- proof drawer with tx hash, precompile address, executor/provenance data, and decoded `spcCalls` where available;
+- shareable report/proof pages if time allows.
+
+The MVP explicitly avoids:
+
+- generic monitoring dashboard UX;
+- generic public chatbot / LLM faucet;
+- user accounts or private user data;
+- custom user targets;
+- production alerting;
+- Persistent/Sovereign Agent modes;
+- full Ritual infrastructure explorer.
+
+## Specs
+
+Start here:
+
+- [`docs/MVP_SPEC.md`](docs/MVP_SPEC.md) — product north star and final MVP cut.
+- [`docs/UI_SPEC.md`](docs/UI_SPEC.md) — frontend/page/component guidance for coding agents.
+- [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — staged implementation handoff.
+- [`docs/TECHNICAL_NOTES.md`](docs/TECHNICAL_NOTES.md) — wider technical notes and future-scope primitives.
 
 ## Current status
 
 Spec-first repository. Implementation has not started yet.
-
-See [`docs/RITUAL_SENTINEL_SPEC.md`](docs/RITUAL_SENTINEL_SPEC.md).
